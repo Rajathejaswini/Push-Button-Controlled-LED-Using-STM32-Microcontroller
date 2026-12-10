@@ -30,28 +30,33 @@ Circuit Connections
 6. If the push button is pressed, turn ON the LED.
 7. Otherwise, turn OFF the LED.
 8. Repeat steps 5–7 continuously.
-9. Program – Embedded C
-10. while (1)
-{
-    // Check whether the push button is pressed
-    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET)
-    {
-        // Turn ON the LED
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_SET);
-    }
-    else
-    {
-        // Turn OFF the LED
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_RESET);
-    }
+ ## Program – Embedded C
 
-    HAL_Delay(20);
+ while (1)
+{
+    /* USER CODE END WHILE */
+	  if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET)
+	      {
+	          HAL_Delay(30);
+
+	          if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET)
+	          {
+	              HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+
+	              while (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET)
+	              {
+	              }
+
+	              HAL_Delay(30);
+	          }
+
 }
 
+## Output
 
-    Output
+<img width="886" height="1600" alt="WhatsApp Image 2026-12-10 at 7 26 34 PM" src="https://github.com/user-attachments/assets/c0bd14bb-a762-4d87-b520-776f2872dee8" />
 
 
 
-    Result
+## Result
 Thus, a push button was successfully interfaced with the STM32 microcontroller, and the LED was controlled based on the status of the push butto
